@@ -1,0 +1,22 @@
+/* A film poster from one photo. Everything happens in the visitor's browser: the photo is never sent anywhere. */
+class Poster{
+  constructor(cv){this.cv=cv;cv.width=1080;cv.height=1920;this.cx=cv.getContext('2d');this.s=1;this.x=0;this.y=0;this.tc=document.createElement('canvas');this.tc.width=1080;this.tc.height=520;this.lay=document.createElement('canvas');this.lay.width=1080;this.lay.height=1500;this.key='';this.logo=null;this.fx=this.sparks()}
+  /* light and colour of a film still; the face itself is not changed */
+  photo(im,w,h){const k=Math.min(1,1500/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),p=d.data,H=new Uint32Array(256);let n=0;
+    for(let i=0;i<p.length;i+=16){H[(p[i]*77+p[i+1]*151+p[i+2]*28)>>8]++;n++}
+    const cut=q=>{let a=0,i=0;while(i<255&&(a+=H[i])<n*q)i++;return i},lo=Math.min(60,cut(.01)),hi=Math.max(lo+70,cut(.985)),S=new Float32Array(256);for(let i=0;i<256;i++){let t=Math.min(1,Math.max(0,(i-lo)/(hi-lo)));t=t*.55+t*t*(3-2*t)*.45;S[i]=t**1.12}
+    const D=[[0,[5,9,13]],[.35,[74,42,24]],[.7,[214,140,72]],[1,[255,234,196]]],R=new Uint8Array(256*3);for(let i=0;i<256;i++){const t=i/255;let j=0;while(t>D[j+1][0])j++;const u=(t-D[j][0])/(D[j+1][0]-D[j][0]);for(let z=0;z<3;z++)R[i*3+z]=D[j][1][z]*(1-u)+D[j+1][1][z]*u}
+    for(let i=0;i<p.length;i+=4){const r=S[p[i]]*255,q=S[p[i+1]]*255,b=S[p[i+2]]*255,l=(r*77+q*151+b*28)>>8,m=.5;p[i]=r*m+R[l*3]*(1-m);p[i+1]=q*m+R[l*3+1]*(1-m);p[i+2]=b*m*.92+R[l*3+2]*(1-m)}
+    g.putImageData(d,0,0);this.im=c;this.s=1.12;this.x=0;this.y=0}
+  sparks(){let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;return Array.from({length:130},()=>{const e=r();return{x:e<.5?r()*r()*420:1080-r()*r()*420,y:200+r()*1500,r:.8+r()*r()*5.5,a:.25+r()*.75}})}
+  clamp(){const k=Math.max(1080/this.im.width,1340/this.im.height)*this.s,w=this.im.width*k,h=this.im.height*k,mx=(w-1080)/2,top=(1340-h)*.3;this.top=top;this.x=Math.max(-mx,Math.min(mx,this.x));this.y=Math.max(1340-h-top,Math.min(-top,this.y));return[k,w,h]}
+  draw(name,style,wish){const g=this.cx,W=1080,H=1920;g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#070605';g.fillRect(0,0,W,H);
+    if(this.im){const[k,w,h]=this.clamp(),l=this.lay.getContext('2d');l.globalCompositeOperation='source-over';l.clearRect(0,0,W,1500);l.drawImage(this.im,(W-w)/2+this.x,this.top+this.y,w,h);l.globalCompositeOperation='destination-in';let v=l.createLinearGradient(0,0,0,1500);v.addColorStop(0,'rgba(0,0,0,.72)');v.addColorStop(.14,'#000');v.addColorStop(.58,'#000');v.addColorStop(.74,'rgba(0,0,0,.55)');v.addColorStop(.92,'rgba(0,0,0,0)');l.fillStyle=v;l.fillRect(0,0,W,1500);v=l.createRadialGradient(W/2,640,420,W/2,640,1010);v.addColorStop(0,'#000');v.addColorStop(1,'rgba(0,0,0,.08)');l.fillStyle=v;l.fillRect(0,0,W,1500);g.drawImage(this.lay,0,0)}
+    g.globalCompositeOperation='screen';for(const[x,y,r,c]of[[0,240,720,'255,140,40'],[1080,120,640,'255,186,90'],[540,1500,760,'190,60,16']]){const v=g.createRadialGradient(x,y,0,x,y,r);v.addColorStop(0,`rgba(${c},.34)`);v.addColorStop(1,`rgba(${c},0)`);g.fillStyle=v;g.fillRect(0,0,W,H)}
+    g.globalCompositeOperation='lighter';for(const p of this.fx){g.fillStyle=`rgba(255,170,70,${p.a*.16})`;g.beginPath();g.arc(p.x,p.y,p.r*4,0,6.3);g.fill();g.fillStyle=`rgba(255,214,140,${p.a})`;g.beginPath();g.arc(p.x,p.y,p.r,0,6.3);g.fill()}
+    g.globalCompositeOperation='source-over';g.textAlign='center';g.textBaseline='alphabetic';g.shadowColor='rgba(0,0,0,.8)';g.shadowBlur=18;g.fillStyle='#f6ead9';g.font='62px Rozha,"Rozha Hi",Georgia,serif';g.fillText('Naye saal ka hero',W/2,1222);g.shadowBlur=0;
+    const key=name+style.font;if(key!==this.key){this.key=key;drawTitle(this.tc,name,style,{w:900,h:350,max:230,cy:260,light:1})}g.drawImage(this.tc,0,1202);
+    if(wish){g.fillStyle='#ffc75f';g.font='54px Rozha,"Rozha Hi",Georgia,serif';g.fillText(wish,W/2,1716);const w=g.measureText(wish).width/2+34;for(const d of[-1,1]){const v=g.createLinearGradient(W/2+d*w,0,W/2+d*(w+190),0);v.addColorStop(0,'rgba(255,199,95,.9)');v.addColorStop(1,'rgba(255,199,95,0)');g.fillStyle=v;g.fillRect(d<0?W/2-w-190:W/2+w,1698,190,3)}}
+    if(this.logo)g.drawImage(this.logo,W/2-120,1768,240,240*this.logo.naturalHeight/this.logo.naturalWidth)}
+  blob(){return new Promise(r=>this.cv.toBlob(r,'image/jpeg',.92))}
+}

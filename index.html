@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>CineFlow | AI films, ads, songs and reels</title>
-<meta name="description" content="CineFlow is an AI filmmaking studio from India. Watch our films, or type your business name and see it in a trailer.">
-<meta property="og:title" content="CineFlow: see your name in a film">
-<meta property="og:description" content="Type your business name and watch your own trailer.">
+<meta name="description" content="CineFlow is an AI filmmaking studio from India. Watch our films, or type your brand name and see it in a trailer.">
+<meta property="og:title" content="CineFlow: every name deserves a screen">
+<meta property="og:description" content="Type your brand name and watch your own trailer.">
 <meta property="og:image" content="https://cineflowhq.com/share.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="logo.png">
@@ -14,6 +14,10 @@
 @font-face{font-family:"League Gothic";src:url(league.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(sans400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(sans600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Rakkas";src:url(rakkas.woff2) format("woff2")}
+@font-face{font-family:"Cinzel Decorative";src:url(cinzeld.woff2) format("woff2");font-weight:900}
+@font-face{font-family:"Rozha Hi";src:url(rozha-hi.woff2) format("woff2");unicode-range:U+0900-097F,U+20B9}
+@font-face{font-family:"Rozha";src:url(rozha.woff2) format("woff2")}
 :root{color-scheme:dark;--black:#080706;--light:#f6ead9;--soft:#c9bba8;--gate:#f0a95b;--steel:#c8321c}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -26,6 +30,8 @@ a,button{color:inherit;font:inherit}
 </style>
 </head>
 <body>
+<script>/* New Year offer: goes away by itself when 31 December ends in India. Set FULL to true when the 15 places are gone. */
+const FULL=false,OFFER=!FULL&&Date.now()<Date.parse("2027-01-01T00:00:00+05:30");if(OFFER)document.body.classList.add("offer")</script>
 <style>
 #stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
 #reel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:var(--black)}
@@ -58,9 +64,11 @@ h1{margin:0;font:400 clamp(76px,13.5vw,200px)/.86 "League Gothic",Impact,sans-se
       <h1>Cinema without a camera</h1>
       <p>CineFlow is an AI filmmaking studio from India. Biopics, web series, brand anthems, daily reels, long films and original songs.</p>
       <div class="acts">
+        <a id="nyl" href="#ny">Your face in a film, ₹999</a>
         <button id="watch" type="button"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Watch with sound</button>
-        <a id="story" href="#yours">See your name in a film</a>
+        <a id="story" href="#yours">Create your own film</a>
       </div>
+      <a id="own" href="#yours">Create your own film</a>
     </section>
 <style>
 #films{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,24px)}
@@ -100,31 +108,46 @@ h1{margin:0;font:400 clamp(76px,13.5vw,200px)/.86 "League Gothic",Impact,sans-se
 </main>
 <style>
 header a.big{}@media(max-width:900px){header a.big{display:none}}
-#yours,#watchall{padding:clamp(56px,8vw,120px) clamp(16px,4vw,60px) 0}
-#yours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,6vw,96px);align-items:center;max-width:1280px;margin:0 auto}
-#yours .say>p{margin:16px 0 26px;max-width:46ch;font-size:clamp(16px,1.35vw,18px);color:var(--soft)}
-#yours form{display:grid;gap:16px;max-width:460px}
-#yours label{display:grid;gap:6px;font-size:15px}
-#yours input,#yours select{width:100%;height:54px;padding:0 14px;background:#16110d;color:var(--light);border:1px solid #57493a;border-radius:3px;font:inherit;font-size:17px;appearance:none}
-#yours select{background-image:linear-gradient(45deg,transparent 50%,var(--soft) 50%),linear-gradient(-45deg,transparent 50%,var(--soft) 50%);background-size:7px 7px;background-position:right 21px center,right 15px center;background-repeat:no-repeat}
-.btn{min-height:54px;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:3px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid rgba(246,234,217,.55);background:none}
-.btn:hover{border-color:var(--gate);color:var(--gate)}.btn.go{background:var(--gate);border-color:var(--gate);color:#14100c}.btn.go:hover{background:var(--light);border-color:var(--light);color:#14100c}
-#after{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}#after[hidden]{display:none}
-#note{min-height:1.5em;margin:10px 0 0;font-size:15px;color:var(--soft)}
-#tr{position:relative;aspect-ratio:9/16;width:100%;overflow:hidden;background:#000 url(t-wall.jpg) center/cover;container-type:inline-size;border-radius:4px}
-#tr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}#tr.on video{visibility:visible}
-#tr .city,#tr .name{position:absolute;left:0;right:0;text-align:center;font-family:"League Gothic",Impact,"Nirmala UI","Noto Sans Devanagari","Noto Sans Gujarati",sans-serif;text-transform:uppercase;pointer-events:none;white-space:nowrap}
-#tr .city{top:9.5%;transform:translateY(-50%);letter-spacing:.16em;text-indent:.16em;line-height:1;color:var(--light);text-shadow:0 .5cqw 2.4cqw rgba(0,0,0,.7);opacity:0}
-#tr .name{top:40.5%;transform:translateY(-50%);line-height:.94;letter-spacing:.02em;filter:drop-shadow(0 .9cqw .7cqw rgba(0,0,0,.7))}
-#tr .name i{display:block;font-style:normal;background:radial-gradient(48cqw 62cqw at 50% 0,#fff0d6 34%,#dccbae 72%,#a19480 100%),url(wall.jpg) center/100cqw auto;background-blend-mode:multiply;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.04em 0}
-#play{position:absolute;inset:auto 0 13%;margin:auto;width:max-content;max-width:88%}#tr.on #play{display:none}
-#skip{display:none}
-body.gift{overflow:hidden}
-body.gift #yours{position:fixed;inset:0;z-index:50;max-width:none;margin:0;padding:clamp(12px,2.4vh,28px) 16px;background:var(--black);grid-template-columns:minmax(0,auto);justify-content:center;align-content:center;gap:clamp(10px,2vh,18px);overflow:auto}
-body.gift #yours .say{order:2;text-align:center}body.gift #yours .say>*:not(#after):not(#note){display:none}
-body.gift #tr{width:min(calc(100vw - 32px),calc((100svh - 176px)*9/16));margin:auto}body.gift #after{justify-content:center;flex-wrap:nowrap;margin-top:0}body.gift #after .btn{padding:0 18px;min-height:50px;white-space:nowrap}body.gift #note:empty{display:none}
-body.gift #skip{display:inline-flex;order:3;justify-self:center;min-height:44px;align-items:center;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer}
-@media(max-width:860px){#yours{grid-template-columns:minmax(0,1fr)}#tr{max-width:400px;margin:auto}}
+#watchall{padding:clamp(56px,8vw,120px) clamp(16px,4vw,60px) 0}
+#yours{padding:0;position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#050606;isolation:isolate}
+#wall-bg{position:absolute;inset:0;z-index:-1;background:url(wall-wide.jpg) 50% 0/cover;transition:opacity .5s}
+#yours::before,#yours::after{content:"";position:absolute;inset:0 0 auto;height:18%;z-index:-1;background:linear-gradient(var(--black),rgba(8,7,6,0));pointer-events:none}
+#yours::after{inset:auto 0 0;height:52%;background:linear-gradient(0deg,var(--black) 12%,rgba(8,7,6,.78) 42%,rgba(8,7,6,0))}
+#wn{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#desk{position:absolute;inset:auto 0 0;padding:0 clamp(16px,4vw,60px) clamp(24px,4.4vh,46px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px clamp(28px,6vw,96px);align-items:end;transition:opacity .4s}
+#desk h2{font-size:clamp(38px,4.2vw,62px);line-height:.95}#desk p{margin:8px 0 0;color:var(--soft);font-size:clamp(15px,1.2vw,17px)}
+#mine[hidden]{display:none!important}#mine{display:flex;align-items:flex-end;gap:clamp(18px,2.2vw,34px)}
+#mine label{display:block;font-size:14px;color:var(--soft)}
+#mine input,#mine select{display:block;width:100%;height:46px;padding:0;margin:0;background:none;border:0;border-bottom:1px solid rgba(246,234,217,.5);border-radius:0;color:var(--light);font:inherit;font-size:19px;appearance:none;outline:none;transition:border-color .2s}
+#mine input:focus,#mine select:focus{border-color:var(--gate);box-shadow:0 1px 0 var(--gate)}#mine input::placeholder{color:rgba(246,234,217,.34)}
+#mine option{background:#16110d}#mine select{padding-right:22px;background:linear-gradient(45deg,transparent 50%,var(--soft) 50%) right 7px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--soft) 50%) right 1px center/6px 6px no-repeat}
+#mine .a{width:clamp(180px,17vw,250px)}#mine .b{width:clamp(110px,10vw,150px)}#mine .c{width:clamp(130px,11vw,160px)}
+.btn{min-height:50px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:3px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;border:1px solid rgba(246,234,217,.55);background:none}
+.btn:hover{border-color:var(--gate);color:var(--gate)}.btn.go{background:var(--light);border-color:var(--light);color:#14100c}.btn.go:hover{background:var(--gate);border-color:var(--gate);color:#14100c}
+#after{display:flex;gap:12px;align-items:center}#after[hidden]{display:none}#after .text{background:none;border:0;padding:0 6px;min-height:50px;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:4px}#after .text:hover{color:var(--gate)}
+#note{position:absolute;right:clamp(16px,4vw,60px);bottom:8px;margin:0;font-size:14px;color:var(--gate)}
+#tr{position:absolute;inset:0;margin:auto;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000;container-type:inline-size;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+#tr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#yours.on #tr{opacity:1;visibility:visible;transition-delay:0s}#yours.on #desk,#yours.on #wn{opacity:0;pointer-events:none}#yours.on #wall-bg{opacity:.16}#yours.on::after{opacity:0}
+#skip{display:none}body.gift{overflow:hidden}body.gift #yours{position:fixed;inset:0;z-index:50;height:100%}body.gift #desk h2,body.gift #desk .sub{display:none}body.gift #desk{grid-template-columns:auto;justify-content:center;justify-items:center}
+body.gift #mine label{display:none}body.gift #skip{display:inline-block;order:3;background:none;border:0;min-height:44px;cursor:pointer;color:var(--soft);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){body:not(.gift) #yours{min-height:760px}#wall-bg{background:url(t-wall.jpg) 50% 0/cover}#desk{grid-template-columns:minmax(0,1fr)}#mine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}#mine .a{grid-column:1/-1}#mine .a,#mine .b,#mine .c{width:auto}#mine .btn{grid-column:1/-1;margin-top:6px}#after:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}#after .text{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#desk,#tr,#wall-bg{transition:none}}
+#ny{position:relative;isolation:isolate;overflow:hidden;background:#05070b;text-align:center;padding:min(40vw,45vh) clamp(16px,4vw,60px) clamp(36px,4vw,64px)}body:not(.offer) :is(#ny,#nyl,#own),.offer #story{display:none}
+#ny::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(var(--black),rgba(5,7,11,.1) 22%,rgba(5,7,11,.5) 46%,rgba(8,7,6,.9) 70%,var(--black)),url(ny-city.jpg) 50% 0/cover}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#ny h2{font-size:clamp(38px,4.6vw,68px);line-height:.96;max-width:16em;margin:0 auto}#ny p{text-wrap:balance;margin:12px auto 0;max-width:52ch;font-size:clamp(16px,1.35vw,18px);color:var(--light)}
+#ny .rate{margin-top:14px;display:flex;justify-content:center;align-items:baseline;gap:16px;font-family:Rozha,"Rozha Hi",Georgia,serif;line-height:1}#ny .rate s{font-size:clamp(28px,2.6vw,38px);color:var(--soft);text-decoration-thickness:1px}#ny .rate b{font-weight:400;font-size:clamp(68px,min(8vw,13vh),112px);color:#ffc75f}
+#ny .who{font-weight:600;margin-top:8px}#ny .btn{margin-top:18px;min-height:54px;padding:0 30px}#ny .fine{font-size:15px;color:var(--soft);margin-top:12px}
+.acts #nyl{background:#ffc75f;color:#1c1204}.acts #nyl:hover{background:var(--light)}.offer #watch{background:rgba(8,7,6,.35);color:var(--light);border-color:rgba(246,234,217,.55)}.offer #watch:hover{border-color:var(--gate);color:var(--gate)}#own{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;text-underline-offset:5px}#own:hover{color:var(--gate)}
+@media(max-width:900px){#ny{padding-top:min(88vw,50vh)}#ny::before{background:linear-gradient(var(--black),rgba(5,7,11,.05) 16%,rgba(5,7,11,.35) 34%,rgba(8,7,6,.93) 52%,var(--black)),url(ny-city.jpg) 50% 0/auto 62% no-repeat}}
+#me{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,110px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(48px,7vw,100px) clamp(16px,4vw,60px)}
+#me h2{font-size:clamp(48px,6.4vw,96px)}#me p{margin:16px 0 0;max-width:46ch;font-size:clamp(16px,1.35vw,18px);color:var(--soft)}
+#m-poster{height:min(82vh,760px);width:auto;aspect-ratio:9/16;display:block;background:#0b0908;box-shadow:0 0 0 1px rgba(255,199,95,.28),0 24px 80px rgba(255,140,40,.14)}#m-poster.on{touch-action:none;cursor:grab}#m-poster.on:active{cursor:grabbing}
+#me .f{display:block;margin-top:26px;font-size:14px;color:var(--soft);max-width:420px}#m-name{display:block;width:100%;height:46px;padding:0;background:none;border:0;border-bottom:1px solid rgba(246,234,217,.5);border-radius:0;color:var(--light);font:inherit;font-size:19px;outline:none}#m-name:focus{border-color:var(--gate);box-shadow:0 1px 0 var(--gate)}#m-name::placeholder{color:rgba(246,234,217,.34)}
+#m-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}#m-file:focus-visible+label{outline:3px solid var(--gate);outline-offset:3px}#m-pick{margin-top:22px;min-height:54px;padding:0 30px}#m-pick.again{background:none;color:var(--light);border-color:rgba(246,234,217,.55)}#m-pick.again:hover{color:var(--gate);border-color:var(--gate)}
+#m-done{margin-top:20px}#m-done[hidden]{display:none}#me .z{display:block;font-size:14px;color:var(--soft);max-width:420px}#m-size{display:block;width:100%;height:36px;accent-color:#ffc75f}#me .hint{margin:2px 0 0;font-size:14px}#me .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}#me .row .btn{min-height:54px}#m-note{min-height:1.5em;color:var(--gate)!important;font-size:15px!important}
+@media(max-width:900px){#me{grid-template-columns:minmax(0,1fr);justify-items:center;gap:26px}#me .say{width:100%}#m-poster{order:-1;height:auto;width:min(74vw,340px)}#me .f,#me .z{max-width:none}#me .btn{width:100%}}
 #watchall>p{margin:16px 0 clamp(22px,3vw,38px);max-width:56ch;font-size:clamp(16px,1.35vw,18px);color:var(--soft)}
 #strip{align-items:start;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
 #strip button{all:unset;box-sizing:border-box;cursor:pointer;display:block}#strip button:focus-visible{outline:3px solid var(--gate);outline-offset:4px}
@@ -136,21 +159,48 @@ body.gift #skip{display:inline-flex;order:3;justify-self:center;min-height:44px;
 #box .row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}#box .btn{min-height:48px;padding:0 18px}
 footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer a{min-height:44px;display:inline-flex;align-items:center}footer a:hover{color:var(--gate)}footer span{margin-right:auto}
 </style>
-<section id="yours">
-  <div class="say">
-    <h2>See your name in a film</h2>
-    <p>Type the name of your business and your city. Your trailer plays right here, in 14 seconds.</p>
-    <form id="mine">
-      <label for="y-name">Business name<input id="y-name" maxlength="32" required autocomplete="organization" placeholder="Chai Aur Kahani"></label>
-      <label for="y-city">City<input id="y-city" maxlength="18" autocomplete="address-level2" placeholder="Ahmedabad"></label>
-      <label for="y-kind">What do you do?<select id="y-kind"><option value="cafe">Cafe or restaurant</option><option value="event">Events and weddings</option></select></label>
-      <button class="btn go" type="submit">Play my trailer</button>
-    </form>
-    <div id="after" hidden><a class="btn go" id="full" target="_blank" rel="noopener">Get the full film</a><button class="btn" id="share" type="button">Share it</button></div>
-    <p id="note" role="status"></p>
+<section id="ny" aria-labelledby="nyt">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="in">
+    <h2 id="nyt">This New Year, see your face on screen</h2>
+    <p>You are the hero of a 30 second film, with your brand name, your logo and a story written only for you. No two brands get the same film.</p>
+    <p class="rate"><s>₹1,999</s> <b>₹999</b></p>
+    <p class="who">50% off for the first 15 customers, till 31 December</p>
+    <a class="btn go" id="nyb" target="_blank" rel="noopener">Put me in the film</a>
+    <p class="fine">Ready in 3 hours, once we have your payment, photos and logo. Orders between 10 am and 8 pm. Later orders are ready by noon the next day.</p>
   </div>
-  <div id="tr"><video id="tv" playsinline preload="none"></video><div class="city"></div><div class="name"><i></i></div><button class="btn go" id="play" type="button"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg><span>Play the trailer</span></button></div>
-  <button id="skip" type="button">Go to the CineFlow website</button>
+</section>
+<section id="me" aria-labelledby="met">
+  <div class="say">
+    <h2 id="met">Put your face on the poster</h2>
+    <p>Choose a photo of yourself and type your brand name. Your photo stays on your phone, we never see it.</p>
+    <label class="f" for="m-name">Brand name<input id="m-name" maxlength="32" autocomplete="organization" placeholder="Utsav Events"></label>
+    <input id="m-file" type="file" accept="image/*"><label class="btn go" id="m-pick" for="m-file">Choose my photo</label>
+    <div id="m-done" hidden>
+      <label class="z" for="m-size">Photo size<input id="m-size" type="range" min="1" max="3" step="0.01" value="1"></label>
+      <p class="hint">Drag the photo on the poster to move it.</p>
+      <div class="row"><button class="btn go" id="m-save" type="button">Save my poster</button><a class="btn" id="m-ask" target="_blank" rel="noopener">Now make my film</a></div>
+    </div>
+    <p id="m-note" role="status"></p>
+  </div>
+  <canvas id="m-poster" width="1080" height="1920" role="img" aria-label="Your film poster"></canvas>
+</section>
+<section id="yours" aria-labelledby="yt">
+  <div id="wall-bg"></div>
+  <canvas id="wn" aria-hidden="true"></canvas>
+  <div id="desk">
+    <div><h2 id="yt">Every name deserves a screen</h2><p class="sub">A 14 second trailer for your brand.</p></div>
+    <div><form id="mine">
+      <label class="a" for="y-name">Brand name<input id="y-name" maxlength="32" required autocomplete="organization"></label>
+      <label class="b" for="y-city">City<input id="y-city" maxlength="18" autocomplete="address-level2"></label>
+      <label class="c" for="y-kind">Kind<select id="y-kind"><option value="cafe">Cafe</option><option value="event">Events</option></select></label>
+      <button class="btn go" type="submit"><svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Play the trailer</button>
+    </form>
+    <div id="after" hidden><a class="btn go" id="full" target="_blank" rel="noopener">Get the full film</a><button class="btn" id="share" type="button">Share</button><button class="text" id="again" type="button">Watch again</button><button class="text" id="other" type="button">Change the name</button></div></div>
+    <button id="skip" type="button">Go to the CineFlow website</button>
+  </div>
+  <div id="tr"><video id="tv" playsinline preload="none"></video><canvas id="ov" width="720" height="1280" aria-hidden="true"></canvas></div>
+  <p id="note" role="status"></p>
 </section>
 <section id="watchall">
   <h2>Our films</h2>
@@ -249,36 +299,69 @@ if(still||new URLSearchParams(location.search).get("n")){v.autoplay=false;v.paus
 paint();
 }
 </script>
+<script src="title.js"></script>
+<script src="poster.js"></script>
 <script>
 {
-const $=i=>document.getElementById(i),WA='https://wa.me/919712635806?text=',hero=$('reel');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,$=i=>document.getElementById(i),WA='https://wa.me/919712635806?text=',hero=$('reel');
+/* titles: title.js */
 /* our films */
 const box=$('box'),bv=box.querySelector('video'),like=box.querySelector('a');
 for(const b of document.querySelectorAll('#strip button'))b.addEventListener('click',()=>{const n=b.querySelector('b').textContent;bv.poster='film-'+b.dataset.v+'.jpg';bv.src='film-'+b.dataset.v+'.mp4';like.href=WA+encodeURIComponent('Hi CineFlow! I watched "'+n+'" and I want one like this.');hero.pause();box.showModal();bv.play().catch(()=>{})});
 box.querySelector('button').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close()});
 box.addEventListener('close',()=>{bv.pause();bv.removeAttribute('src');bv.load();hero.play().catch(()=>{})});
-/* a trailer with the visitor's own name: the city stands in the sky, the name is on the wall when the lamp comes on */
-const T={cafe:{lit:10.03,end:14.25},event:{lit:10.28,end:14.5}},tr=$('tr'),tv=$('tv'),city=tr.querySelector('.city'),name=tr.querySelector('.name'),ink=name.firstChild,form=$('mine'),N=$('y-name'),C=$('y-city'),K=$('y-kind');
-const cx=document.createElement('canvas').getContext('2d'),wide=(t,k)=>{cx.font='400 100px "League Gothic",Impact,sans-serif';return (cx.measureText(t.toUpperCase()).width+t.length*k*100)/100};
+/* the visitor's own trailer. The wall shows the name; the same wall is the last shot of the film. */
+const T={cafe:{lit:10.03,end:14.25},event:{lit:10.28,end:14.5}},sec=$('yours'),tr=$('tr'),tv=$('tv'),wn=$('wn'),ov=$('ov'),tName=new Title(ov),tCity=new Title(ov),wall=new Title(wn),form=$('mine'),after=$('after'),N=$('y-name'),C=$('y-city'),K=$('y-kind');
 const clean=(t,n)=>String(t||'').replace(/[<>{}\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
-const fit=t=>{const w=t.split(' ');let best=null;const go=(i,l)=>{if(i===w.length){const s=Math.min(30.5,72/Math.max(...l.map(x=>wide(x,.02))),62/l.length/.94);if(!best||s>best.s+.4)best={s,l:[...l]};return}
- if(l.length)go(i+1,[...l.slice(0,-1),l.at(-1)+' '+w[i]]);if(l.length<4)go(i+1,[...l,w[i]])};w.length>9?best={s:12,l:[t]}:go(0,[]);return best};
-const draw=()=>{const n=clean(N.value,32)||'Your name',c=clean(C.value,18),f=fit(n);name.style.fontSize=f.s+'cqw';ink.replaceChildren(...f.l.flatMap((x,i)=>i?[document.createElement('br'),x]:[x]));city.textContent=c;if(c)city.style.fontSize=Math.min(15.7,80/wide(c,.16))+'cqw'};
+const show=[['Chai Aur Kahani','cafe'],['Utsav Events','event']];let si=0,ready=0,t0=0,wake=0;
+/* the wall behind the form */
+const lay=()=>{if(!ready)return;const n=clean(N.value,32),r=Math.min(2,devicePixelRatio||1),W=sec.clientWidth*r,H=sec.clientHeight*r,small=sec.clientWidth<901,gift=document.body.classList.contains('gift');if(wn.width!==Math.round(W)||wn.height!==Math.round(H)){wn.width=Math.round(W);wn.height=Math.round(H)}
+ wall.set(n||show[si][0],STYLE[n?K.value:show[si][1]],{w:W*(small?.78:.52),h:H*(small?.32:.42),max:small?W*.26:H*.24,cy:H*(small?(gift?.36:.33):.50),light:1})};
+const paint=()=>{wn.getContext('2d').clearRect(0,0,wn.width,wn.height);const q=(performance.now()-t0)/1000;wall.paint(still?9:q);if(!still&&!run&&seen&&(q<1.4||q%3.4<3))wake=requestAnimationFrame(paint);else wake=still||run||!seen?0:setTimeout(paint,120)};
+const draw=(again)=>{if(!ready)return;lay();if(again!==false&&!wake)t0=performance.now();cancelAnimationFrame(wake);clearTimeout(wake);paint()};
+let seen=false;new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on&&!seen){seen=true;t0=performance.now();draw(false)}seen=on},{threshold:.35}).observe(sec);
+if(!still)setInterval(()=>{if(N.value||!seen||run||document.activeElement===N)return;si=(si+1)%show.length;lay();t0=performance.now();draw(false)},4600);
 const ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};let run=0;
-const look=()=>{if(!run)return;const t=tv.currentTime,d=T[K.value];city.style.opacity=ease((t-.35)/.6)*ease((2.78-t)/.3);name.style.opacity=ease((t-d.lit+.03)/.12)*ease((d.end-t)/.35);requestAnimationFrame(look)};
+const look=()=>{if(!run)return;const t=tv.currentTime,d=T[K.value],g=ov.getContext('2d');g.clearRect(0,0,720,1280);if(clean(C.value,18)&&t<2.9)tCity.paint(t-.35,ease((2.8-t)/.3));if(t>=d.lit-.03)tName.paint(t-d.lit+.03,ease((d.end-t)/.35));requestAnimationFrame(look)};
+const cast=()=>{const n=clean(N.value,32),c=clean(C.value,18);tName.set(n,STYLE[K.value],{w:560,h:470,max:250,cy:510,light:1,sparks:90});if(c)tCity.set(c.replace(/ /g,'\u00a0'),CITY,{w:610,h:150,max:104,cy:128})};
 const link=()=>{const u=new URL(location.origin+location.pathname);u.searchParams.set('n',clean(N.value,32));if(clean(C.value,18))u.searchParams.set('c',clean(C.value,18));u.searchParams.set('k',K.value);return u.href};
-const stop=()=>{run=0;tr.classList.remove('on');city.style.opacity=0;name.style.opacity=1};
-const start=()=>{const n=clean(N.value,32);if(!n){N.focus();$('note').textContent='Type your business name first.';return}draw();$('note').textContent='';if(!tv.src.endsWith('t-'+K.value+'.mp4'))tv.src='t-'+K.value+'.mp4';hero.pause();tv.currentTime=0;city.style.opacity=name.style.opacity=0;run=1;tr.classList.add('on');look();
- $('full').href=WA+encodeURIComponent('Hi CineFlow! I saw the trailer for '+n+(clean(C.value,18)?', '+clean(C.value,18):'')+'. I want the full film.');$('after').hidden=false;
- tv.play().catch(()=>{stop();$('note').textContent='The trailer did not play. Check your internet and try again.'});if(innerWidth<861&&!document.body.classList.contains('gift'))tr.scrollIntoView({block:'center',behavior:'smooth'})};
-form.addEventListener('submit',e=>{e.preventDefault();start()});$('play').addEventListener('click',start);
-form.addEventListener('input',()=>{if(run){tv.pause();stop()}draw()});
-tv.addEventListener('ended',()=>{stop();$('play').querySelector('span').textContent='Play again'});tv.addEventListener('click',()=>tv.paused?tv.play():tv.pause());
+const stop=()=>{run=0;sec.classList.remove('on');t0=performance.now()-2000;draw(false)},done=yes=>{after.hidden=!yes;form.hidden=yes};
+const start=()=>{const n=clean(N.value,32);if(!n){N.focus();$('note').textContent='Write your brand name first.';return}$('note').textContent='';if(!tv.src.endsWith('t-'+K.value+'.mp4'))tv.src='t-'+K.value+'.mp4';hero.pause();tv.currentTime=0;cast();run=1;sec.classList.add('on');look();
+ if(!document.body.classList.contains('gift'))sec.scrollIntoView({behavior:still?'auto':'smooth'});
+ $('full').href=WA+encodeURIComponent('Hi CineFlow! I saw the trailer for '+n+(clean(C.value,18)?', '+clean(C.value,18):'')+'. I want the full film.');
+ tv.play().catch(()=>{stop();$('note').textContent='The trailer did not play. Check your internet and try again.'})};
+form.addEventListener('submit',e=>{e.preventDefault();document.activeElement?.blur();start()});form.addEventListener('input',()=>{lay();draw(false)});addEventListener('resize',()=>draw(false));
+tv.addEventListener('ended',()=>{stop();done(true)});tr.addEventListener('click',()=>{if(!run)return;tv.pause();stop();done(true)});$('again').addEventListener('click',start);$('other').addEventListener('click',()=>{done(false);N.focus();N.select()});
 $('share').addEventListener('click',async()=>{const n=clean(N.value,32),d={title:n+' | trailer by CineFlow',text:'Watch the trailer for '+n+':',url:link()};try{if(navigator.share)return await navigator.share(d);await navigator.clipboard.writeText(d.url);$('note').textContent='Link copied. Paste it anywhere.'}catch(e){if(e.name!=='AbortError')$('note').textContent=d.url}});
 /* a link with a name in it opens straight on that trailer */
 const q=new URLSearchParams(location.search);if(clean(q.get('n'),32)){N.value=clean(q.get('n'),32);C.value=clean(q.get('c'),18);if(T[q.get('k')])K.value=q.get('k');document.body.classList.add('gift');hero.pause();document.title=N.value+' | trailer by CineFlow'}
-$('skip').addEventListener('click',()=>{document.body.classList.remove('gift');tv.pause();stop();history.replaceState(null,'',location.pathname);scrollTo(0,0);hero.play().catch(()=>{})});
-draw();document.fonts?.load('100px "League Gothic"').then(draw);
+/* New Year offer */
+const ny=$('ny'),sky=$('sky'),nyT=new Title(sky);if(OFFER){
+ $('nyb').href=WA+encodeURIComponent('Hi CineFlow! I want the 30 second New Year film with my face in it, for ₹999.');form.addEventListener('input',()=>{const n=clean(N.value,32);$('nyb').href=WA+encodeURIComponent('Hi CineFlow! I want the 30 second New Year film with my face in it, for ₹999'+(n?'. My brand is '+n:'')+'.')});
+ const g=sky.getContext('2d'),COL=[[255,196,92],[255,236,190],[255,120,70],[240,90,110]];let on=false,a0=0,last=0,next=0,B=[],raf=0;
+ const size=()=>{const r=Math.min(1.75,devicePixelRatio||1),W=Math.round(ny.clientWidth*r),H=Math.round(ny.clientHeight*r),top=parseFloat(getComputedStyle(ny).paddingTop)*r,m=ny.clientWidth<901;if(sky.width!==W||sky.height!==H){sky.width=W;sky.height=H}nyT.set('Naya Saal Mubarak',STYLE.cafe,{w:W*(m?.8:.5),h:top*(m?.60:.66),max:top*.36,cy:top*(m?.56:.54)});sky.top=top};
+ const burst=()=>{const W=sky.width,t=sky.top,c=COL[Math.random()*4|0],n=96,R=(W<1000?.26:.14)*W*(.7+Math.random()*.6),x=W*(Math.random()<.5?.04+Math.random()*.28:.68+Math.random()*.28),y=t*(.14+Math.random()*.5);B.push({t:0,c,x,y,R,p:Array.from({length:n},(_,i)=>{const a=i/n*6.283+Math.random()*.1,v=[1,.78,.5][i%3];return[Math.cos(a)*v*(.92+Math.random()*.16),Math.sin(a)*v*(.92+Math.random()*.16)]})})};
+ const pos=(b,p,u)=>{const e=1-Math.exp(-3.2*u);return[b.x+p[0]*b.R*e,b.y+p[1]*b.R*e+u*u*b.R*.16]};
+ const fire=now=>{if(!on)return;const dt=Math.min(.05,(now-last)/1000);last=now;g.clearRect(0,0,sky.width,sky.height);if(now>next){burst();next=now+380+Math.random()*700}
+  g.save();g.globalCompositeOperation='lighter';g.lineCap='round';for(const b of B){b.t+=dt;const a=Math.max(0,1-b.t/2)**1.1,[r,h,l]=b.c;if(b.t<.25){const f=(1-b.t/.25)*.5,G=g.createRadialGradient(b.x,b.y,0,b.x,b.y,b.R);G.addColorStop(0,`rgba(${r},${h},${l},${f})`);G.addColorStop(1,`rgba(${r},${h},${l},0)`);g.fillStyle=G;g.fillRect(b.x-b.R,b.y-b.R,2*b.R,2*b.R)}
+   g.strokeStyle=`rgba(${r},${h},${l},${a*.9})`;g.lineWidth=Math.max(1,b.R*.014);g.beginPath();for(const p of b.p){const A=pos(b,p,Math.max(0,b.t-.3)),Z=pos(b,p,b.t);g.moveTo(...A);g.lineTo(...Z)}g.stroke();if(b.t>.7){g.fillStyle=`rgba(255,246,214,${a})`;for(const p of b.p)if(Math.random()<.22){const Z=pos(b,p,b.t);g.beginPath();g.arc(Z[0],Z[1],b.R*.014,0,6.3);g.fill()}}}g.restore();B=B.filter(b=>b.t<2);
+  nyT.paint((now-a0)/1000);raf=requestAnimationFrame(fire)};
+ titleFonts().catch(()=>0).then(()=>{size();nyT.paint(9);addEventListener('resize',()=>{size();if(!on)nyT.paint(9)});
+  if(!still)new IntersectionObserver(e=>{const v=e.at(-1).isIntersecting;if(v===on)return;on=v;cancelAnimationFrame(raf);if(on){size();a0=last=performance.now();next=a0+300;B=[];raf=requestAnimationFrame(fire)}},{threshold:.15}).observe(ny)})}
+/* the visitor's own poster */
+{const cv=$('m-poster'),P=new Poster(cv),nm=$('m-name'),note=t=>$('m-note').textContent=t,wish=OFFER?'Naya Saal Mubarak':'';let mine=false,q=0;
+ const show=()=>{const n=clean(nm.value,32);P.draw(n||(mine?'Your Brand':'Utsav Events'),STYLE.event,wish);$('m-ask').href=WA+encodeURIComponent(OFFER?'Hi CineFlow! I made my poster. I want the 30 second New Year film with my face in it, for ₹999'+(n?'. My brand is '+n:'')+'.':'Hi CineFlow! I made my poster. I want a film with my face in it'+(n?'. My brand is '+n:'')+'.')},soon=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(show)};
+ const load=src=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=src});
+ let begun=false;new IntersectionObserver((e,o)=>{if(!e.at(-1).isIntersecting||begun)return;begun=true;o.disconnect();Promise.allSettled([load('logo.png').then(i=>P.logo=i),mine||load('me.jpg').then(i=>{if(!mine)P.photo(i,i.naturalWidth,i.naturalHeight)}),titleFonts(),document.fonts.load('40px Rozha')]).then(show)},{rootMargin:'600px'}).observe(cv);
+ nm.addEventListener('input',()=>{soon();if(!N.value||N.dataset.from){N.value=nm.value;N.dataset.from=1;form.dispatchEvent(new Event('input'))}});
+ $('m-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;note('');const u=URL.createObjectURL(f);try{const i=await load(u);mine=true;P.photo(i,i.naturalWidth,i.naturalHeight);if(!nm.value&&N.value)nm.value=N.value;$('m-size').value=P.s;$('m-done').hidden=false;$('m-pick').textContent='Choose another photo';$('m-pick').classList.add('again');cv.classList.add('on');cv.tabIndex=0;show();if(!clean(nm.value,32))note('Type your brand name to finish the poster.');if(innerWidth<901)cv.scrollIntoView({block:'start',behavior:still?'auto':'smooth'})}catch{note('This photo did not open. Take a screenshot of it and choose that.')}finally{URL.revokeObjectURL(u)}});
+ nm.addEventListener('input',()=>note(''));$('m-size').addEventListener('input',e=>{P.s=+e.target.value;soon()});
+ let d=null;cv.addEventListener('pointerdown',e=>{if(!mine)return;d=[e.clientX,e.clientY,P.x,P.y];cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(!d)return;const k=1080/cv.clientWidth;P.x=d[2]+(e.clientX-d[0])*k;P.y=d[3]+(e.clientY-d[1])*k;soon()});for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>d=null);
+ cv.addEventListener('keydown',e=>{const m={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!m||!mine)return;e.preventDefault();P.x+=m[0];P.y+=m[1];soon()});
+ $('m-save').addEventListener('click',async()=>{show();const b=await P.blob(),name=(clean(nm.value,32)||'My').replace(/[^\p{L}\p{M}\p{N}]+/gu,'_')+'_Poster.jpg',f=new File([b],name,{type:'image/jpeg'});try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);note('Poster saved.')});
+}
+$('skip').addEventListener('click',()=>{document.body.classList.remove('gift');tv.pause();stop();done(false);history.replaceState(null,'',location.pathname);scrollTo(0,0);draw(false);hero.play().catch(()=>{})});
+titleFonts().catch(()=>0).then(()=>{ready=1;t0=performance.now();draw(false)});
 }
 </script>
 </body>
