@@ -189,11 +189,11 @@ footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer a{min-
   <div id="wall-bg"></div>
   <canvas id="wn" aria-hidden="true"></canvas>
   <div id="desk">
-    <div><h2 id="yt">Every name deserves a screen</h2><p class="sub">A 14 second trailer for your brand.</p></div>
+    <div><h2 id="yt">Every name deserves a screen</h2><p class="sub">A short trailer for your brand.</p></div>
     <div><form id="mine">
       <label class="a" for="y-name">Brand name<input id="y-name" maxlength="32" required autocomplete="organization"></label>
       <label class="b" for="y-city">City<input id="y-city" maxlength="18" autocomplete="address-level2"></label>
-      <label class="c" for="y-kind">Kind<select id="y-kind"><option value="cafe">Cafe</option><option value="event">Events</option></select></label>
+      <label class="c" for="y-kind">Kind<select id="y-kind"><option value="any">Any brand</option><option value="cafe">Coffee cafe</option><option value="event">Events</option></select></label>
       <button class="btn go" type="submit"><svg width="12" height="14" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Play the trailer</button>
     </form>
     <div id="after" hidden><a class="btn go" id="full" target="_blank" rel="noopener">Get the full film</a><button class="btn" id="share" type="button">Share</button><button class="text" id="again" type="button">Watch again</button><button class="text" id="other" type="button">Change the name</button></div></div>
@@ -311,7 +311,7 @@ for(const b of document.querySelectorAll('#strip button'))b.addEventListener('cl
 box.querySelector('button').addEventListener('click',()=>box.close());box.addEventListener('click',e=>{if(e.target===box)box.close()});
 box.addEventListener('close',()=>{bv.pause();bv.removeAttribute('src');bv.load();hero.play().catch(()=>{})});
 /* the visitor's own trailer. The wall shows the name; the same wall is the last shot of the film. */
-const T={cafe:{lit:10.03,end:14.25},event:{lit:10.28,end:14.5}},sec=$('yours'),tr=$('tr'),tv=$('tv'),wn=$('wn'),ov=$('ov'),tName=new Title(ov),tCity=new Title(ov),wall=new Title(wn),form=$('mine'),after=$('after'),N=$('y-name'),C=$('y-city'),K=$('y-kind');
+const T={any:{lit:8.48,end:12.7},cafe:{lit:10.03,end:14.25},event:{lit:10.28,end:14.5}},sec=$('yours'),tr=$('tr'),tv=$('tv'),wn=$('wn'),ov=$('ov'),tName=new Title(ov),tCity=new Title(ov),wall=new Title(wn),form=$('mine'),after=$('after'),N=$('y-name'),C=$('y-city'),K=$('y-kind');
 const clean=(t,n)=>String(t||'').replace(/[<>{}\\]/g,'').replace(/\s+/g,' ').trim().slice(0,n);
 const show=[['Chai Aur Kahani','cafe'],['Utsav Events','event']];let si=0,ready=0,t0=0,wake=0;
 /* the wall behind the form */

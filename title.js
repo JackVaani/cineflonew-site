@@ -36,7 +36,7 @@ function drawTitle(cv,text,S,opt){
 }
 
 const GOLD=[[0,'#fff9d8'],[.2,'#fbdc7e'],[.46,'#dd9626'],[.53,'#84420c'],[.60,'#efb850'],[.84,'#fff1bd'],[1,'#bd7a1f']],LOOK={face:GOLD,deep:'#3d0a08',rim:'#5b1409',glow:'rgba(255,150,40,.5)'};
-const HI=',"Rozha Hi","Noto Serif Gujarati",Georgia,serif',STYLE={cafe:{...LOOK,font:'"Rakkas"'+HI},event:{...LOOK,font:'"Cinzel Decorative"'+HI,weight:900}},CITY={...LOOK,font:'"Cinzel Decorative"'+HI,weight:900};
+const HI=',"Rozha Hi","Noto Serif Gujarati",Georgia,serif',STYLE={cafe:{...LOOK,font:'"Rakkas"'+HI},event:{...LOOK,font:'"Cinzel Decorative"'+HI,weight:900},any:{...LOOK,font:'"Rakkas"'+HI}},CITY={...LOOK,font:'"Cinzel Decorative"'+HI,weight:900};
 /* One title on one canvas. set() draws the still picture once; paint(q) shows it q seconds after the lamp comes on. */
 class Title{
   constructor(cv){this.cv=cv;this.cx=cv.getContext('2d');this.art=document.createElement('canvas');this.tmp=document.createElement('canvas');this.key=''}
