@@ -61,9 +61,11 @@ h1{margin:0;font:400 clamp(76px,min(13.5vw,17.5vh),200px)/.86 "League Gothic",Im
 #watch:hover{background:var(--gate)}
 #story{border-color:rgba(246,234,217,.55);background:rgba(8,7,6,.35)}
 #story:hover{border-color:var(--gate);color:var(--gate)}
-#get{text-align:left;max-width:820px;margin:34px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(16px,2.4vw,32px)}#get div{border-top:1px solid rgba(255,199,95,.35);padding-top:12px}#get dt{font-weight:600;color:#ffc75f;font-size:15px}#get dd{margin:4px 0 0;font-size:15px;line-height:1.42}
+.offer .plain,body:not(.offer) .deal{display:none}#ny .trust{margin-top:26px;font-weight:600;color:var(--light)}
+#get{text-align:left;max-width:820px;margin:34px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(16px,2.4vw,32px)}#get div{border-top:1px solid rgba(255,199,95,.35);padding-top:12px}#get dt{font-weight:600;color:#ffc75f;font-size:15px}#get dd{margin:4px 0 0;font-size:15px;line-height:1.42}
 @media(max-width:760px){#get{grid-template-columns:1fr 1fr}}
 #wa{position:fixed;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:20;display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 20px;border-radius:26px;background:#ffc75f;color:#1c1204;font-weight:600;text-decoration:none;box-shadow:0 6px 26px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility 0s .3s}#wa.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}#wa:hover{background:var(--light)}#wa svg{width:20px;height:20px;fill:currentColor}body.gift #wa{display:none}@media(max-width:760px){#wa{width:54px;height:54px;padding:0;justify-content:center;border-radius:50%}#wa span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#wa svg{width:24px;height:24px}}
+#wall img.up{object-position:50% 0}@media(max-width:760px){footer span{flex:1 0 100%}footer{justify-content:space-between;gap:4px 14px}}
 .proof{margin:0;padding:clamp(26px,3vw,40px) clamp(16px,4vw,60px);font-size:clamp(17px,1.5vw,21px);color:var(--light)}.proof span{color:var(--soft)}
 .big-ask{margin:clamp(22px,2.6vw,36px) 0 0;font-size:clamp(17px,1.4vw,20px)}.big-ask a{color:#ffc75f;font-weight:600;text-underline-offset:5px}.big-ask a:hover{color:var(--light)}
 </style>
@@ -78,7 +80,8 @@ h1{margin:0;font:400 clamp(76px,min(13.5vw,17.5vh),200px)/.86 "League Gothic",Im
     <section id="say">
       <p id="wish">Happy New Year 2027</p>
       <h1>Cinema without a camera</h1>
-      <p>CineFlow is an AI filmmaking studio from India. Biopics, web series, brand anthems, daily reels, long films and original songs.</p>
+      <p class="deal">A 30 second film with your face, your brand name and your logo. Also AI biopics, series, daily reels and songs.</p>
+      <p class="plain">CineFlow is an AI filmmaking studio from India. Biopics, web series, brand anthems, daily reels, long films and original songs.</p>
       <div class="acts">
         <a id="nyl" href="#ny">Your face in a film, ₹999</a>
         <button id="watch" type="button"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Watch with sound</button>
@@ -201,7 +204,8 @@ footer{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}footer a{min-
     <p class="who">50% off for the first 15 customers, till 31 December</p>
     <a class="btn go" id="nyb" target="_blank" rel="noopener">Put me in the film</a>
     <p class="fine">Ready in 3 hours, once we have your payment, photos and logo. Orders between 10 am and 8 pm. Later orders are ready by noon the next day. If many orders come in together, we tell you the time before you pay.</p>
-    <dl id="get"><div><dt>What you get</dt><dd>A 30 second vertical film in full HD, with sound and no watermark</dd></div><div><dt>Changes</dt><dd>One round, free. New scenes cost extra</dd></div><div><dt>Payment</dt><dd>UPI, before we start</dd></div><div><dt>Your photos</dt><dd>Used only for your film, never shared</dd></div></dl>
+    <dl id="get"><div><dt>What you get</dt><dd>A 30 second vertical film in full HD, with sound and no watermark</dd></div><div><dt>Changes</dt><dd>One round, free. New scenes cost extra</dd></div><div><dt>Language</dt><dd>Hindi, English, Gujarati or Marathi, with an AI voice</dd></div><div><dt>What we need</dt><dd>A clear phone photo and your logo. No logo? We use your brand name</dd></div><div><dt>Payment</dt><dd>UPI, before we start</dd></div><div><dt>Your photos</dt><dd>Used only for your film, never shared</dd></div></dl>
+    <p class="trust">250+ episodes delivered. 3 IFP award nominations.</p>
     <div class="bulk"><h3>Order 5 films, get 1 more free</h3><p>For event planners, agencies and shops with more than one branch. We tell you the delivery time for all the films when you order.</p><a class="btn" id="nyk" target="_blank" rel="noopener">Ask for a bulk order</a></div>
   </div>
 </section>
@@ -306,7 +310,7 @@ footer{padding:22px clamp(16px,4vw,60px);font-size:14px;color:var(--soft)}
     <figure class="wide"><img src="w-biopic.jpg" alt="A man in a suit pushes open a factory gate at sunrise"><figcaption><h3>Founder biopics</h3><p>The fall, the idea, the comeback. A founder's life told as cinema.</p><small>Dard Bana Maqsad, for Property CIBIL</small></figcaption></figure>
     <figure><img src="w-real.jpg" alt="A man in a dark blazer holds up a glowing scanner" loading="lazy"><figcaption><h3>Realistic web series</h3><p>Live-action style shorts with a cast that returns every episode.</p><small>Green Park Ya Kabr, for Property CIBIL</small></figcaption></figure>
     <figure><img src="w-3d.jpg" alt="An animated father pats his daughter's head at a building site" loading="lazy"><figcaption><h3>3D animated series</h3><p>Characters people remember, in stories that explain your brand.</p><small>Taash Ka Mahal, for Property CIBIL</small></figcaption></figure>
-    <figure><img src="w-anthem.jpg" alt="A founder in a brand T-shirt dances in front of a car" loading="lazy"><figcaption><h3>Brand anthems</h3><p>Your brand's own song, with a video made to move to it.</p><small>Brand Anthem, for Property CIBIL</small></figcaption></figure>
+    <figure><img class="up" src="w-anthem.jpg" alt="A founder in a brand T-shirt dances in front of a car" loading="lazy"><figcaption><h3>Brand anthems</h3><p>Your brand's own song, with a video made to move to it.</p><small>Brand Anthem, for Property CIBIL</small></figcaption></figure>
     <figure><img src="w-daily.jpg" alt="An animated man holds two gift boxes on a street at night" loading="lazy"><figcaption><h3>Daily reels</h3><p>Long-term growth content, written, made and delivered every day.</p><small>Cibilbhai, daily series for Property CIBIL</small></figcaption></figure>
     <figure class="long"><img src="w-long.jpg" alt="A passenger plane flies straight at the camera through a lightning storm" loading="lazy"><figcaption><h3>Long films and videos</h3><p>Trailers, concept films and stories that need more than a minute.</p><small>Luck + Now, based on a true story</small></figcaption></figure>
     <figure class="song"><img src="w-song.jpg" alt="A dancer in a red dress under a single spotlight" loading="lazy"><figcaption><h3>Original songs</h3><p>Written, composed and filmed as one piece.</p><small>Ilzaam, Benaam, Afsos</small></figcaption></figure>
@@ -332,7 +336,7 @@ footer{padding:22px clamp(16px,4vw,60px);font-size:14px;color:var(--soft)}
 </section>
 <p class="proof">Made by a small team in India. 250+ episodes delivered. 3 IFP award nominations.</p>
 <a id="wa" href="https://wa.me/919712635806" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span>WhatsApp us</span></a>
-<script>{const w=document.getElementById("wa"),st=document.getElementById("stage"),en=document.getElementById("end");const f=()=>{const y=scrollY+innerHeight;w.classList.toggle("on",scrollY>st.offsetHeight*.7&&y<en.offsetTop+en.offsetHeight*.35)};addEventListener("scroll",f,{passive:true});f()}</script>
+<script>{const w=document.getElementById("wa"),st=document.getElementById("stage"),en=document.getElementById("end");let p=scrollY,up=false;const f=()=>{const y=scrollY+innerHeight,d=scrollY-p;if(Math.abs(d)>6){up=d<0;p=scrollY}w.classList.toggle("on",scrollY>st.offsetHeight*.7&&y<en.offsetTop+en.offsetHeight*.35&&(innerWidth>760||up))};addEventListener("scroll",f,{passive:true});f()}</script>
 <footer><span>CineFlow by JackVaani Creatives</span><a href="https://www.instagram.com/cineflowhq" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@cineflowhq" target="_blank" rel="noopener">YouTube</a><a href="mailto:hello@cineflowhq.com">Email</a><a href="https://cineflow.cineflowstudio.workers.dev/#login">Client login</a></footer>
 <script>
 {
